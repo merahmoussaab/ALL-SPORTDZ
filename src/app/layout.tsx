@@ -7,6 +7,9 @@ import { CartProvider } from "@/components/cart/CartContext";
 export const metadata: Metadata = {
   title: "ALL-SPORT DZ | Premium Algerian Sports Apparel",
   description: "High-performance sports clothing designed for the Algerian athlete. Elevate your game with ALL-SPORT DZ.",
+  icons: {
+    icon: "/adidas-rihla-pro-football-ball.png",
+  },
 };
 
 import { LanguageProvider } from "@/components/i18n/LanguageContext";

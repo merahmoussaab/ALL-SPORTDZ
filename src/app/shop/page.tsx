@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import ProductCard from '@/components/ui/ProductCard';
@@ -8,7 +8,7 @@ import styles from './page.module.css';
 import { allProducts } from "@/lib/data";
 import { useLanguage } from "@/components/i18n/LanguageContext";
 
-export default function Shop() {
+function ShopContent() {
     const { t, language } = useLanguage();
     const searchParams = useSearchParams();
     const query = searchParams.get('q');
@@ -196,5 +196,13 @@ export default function Shop() {
                 </main>
             </div>
         </div>
+    );
+}
+
+export default function Shop() {
+    return (
+        <Suspense fallback={<div className={styles.shopContainer}><p>Loading...</p></div>}>
+            <ShopContent />
+        </Suspense>
     );
 }

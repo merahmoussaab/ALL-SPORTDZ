@@ -318,15 +318,13 @@
   }
 
   .categoryGrid {
-    grid-template-columns: 1fr;
-    justify-items: center;
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
 
   .productGrid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
   }
 
   .propGrid {

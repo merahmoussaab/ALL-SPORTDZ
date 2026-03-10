@@ -72,13 +72,46 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    opacity: 0.5;
+    opacity: 0.8;
     font-size: 0.9rem;
+}
+
+.footerActions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.langSwitcher {
+    display: flex;
+    gap: 1rem;
+}
+
+.langSwitcher button {
+    background: none;
+    border: none;
+    color: var(--background);
+    opacity: 0.5;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, color 0.2s;
+    font-size: 0.85rem;
+}
+
+.langSwitcher button:hover {
+    opacity: 1;
+    color: var(--primary);
+}
+
+.langSwitcher button.activeLang {
+    opacity: 1;
+    color: var(--primary);
 }
 
 .social {
     display: flex;
     gap: 1.5rem;
+    opacity: 0.5;
 }
 
 @media (max-width: 768px) {
@@ -88,5 +121,16 @@
 
     .linksGrid {
         gap: 3rem;
+    }
+
+    .bottom {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .footerActions {
+        flex-direction: column;
+        gap: 1.5rem;
     }
 }

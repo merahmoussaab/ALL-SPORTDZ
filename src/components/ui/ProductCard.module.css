@@ -142,12 +142,17 @@
 
 @media (max-width: 496px) {
     .card {
-        padding: 0.8rem;
-        gap: 0.8rem;
+        padding: 0.6rem;
+        gap: 0.6rem;
         align-items: center;
         text-align: center;
         width: 100%;
         margin: 0;
+    }
+
+    .info {
+        gap: 0.1rem;
+        align-items: center;
     }
 
     .imageLink {

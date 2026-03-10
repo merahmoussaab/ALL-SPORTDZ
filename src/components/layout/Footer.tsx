@@ -4,7 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import styles from './Footer.module.css';
 
 const Footer = () => {
-    const { t } = useLanguage();
+    const { language, setLanguage, t } = useLanguage();
 
     return (
         <footer className={styles.footer}>
@@ -46,10 +46,34 @@ const Footer = () => {
                 </div>
                 <div className={styles.bottom}>
                     <p>© {new Date().getFullYear()} ALL-SPORT DZ. {t('copyright')}</p>
-                    <div className={styles.social}>
-                        <span>IG</span>
-                        <span>FB</span>
-                        <span>TW</span>
+
+                    <div className={styles.footerActions}>
+                        <div className={styles.langSwitcher}>
+                            <button
+                                onClick={() => setLanguage('en')}
+                                className={language === 'en' ? styles.activeLang : ''}
+                            >
+                                EN
+                            </button>
+                            <button
+                                onClick={() => setLanguage('fr')}
+                                className={language === 'fr' ? styles.activeLang : ''}
+                            >
+                                FR
+                            </button>
+                            <button
+                                onClick={() => setLanguage('ar')}
+                                className={language === 'ar' ? styles.activeLang : ''}
+                            >
+                                AR
+                            </button>
+                        </div>
+
+                        <div className={styles.social}>
+                            <span>IG</span>
+                            <span>FB</span>
+                            <span>TW</span>
+                        </div>
                     </div>
                 </div>
             </div>

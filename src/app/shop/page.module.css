@@ -1,0 +1,244 @@
+.shopContainer {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 6rem 5%;
+}
+
+.shopHeader {
+    margin-bottom: 4rem;
+}
+
+.titleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.clearSearch {
+    font-size: 1rem;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    opacity: 0.6;
+    max-width: 600px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 5rem;
+    align-items: start;
+}
+
+.mobileFilterBtn {
+    display: none;
+}
+
+.filters {
+    position: sticky;
+    top: 100px;
+}
+
+.filterTitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.filterTitle h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.clearBtn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.noResults {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 6rem 2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.noResults p {
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
+}
+
+.noResults button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 100px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filterGroup {
+    margin-bottom: 2rem;
+}
+
+.filterGroup h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.filterGroup label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.filterGroup label:hover {
+    opacity: 1;
+}
+
+.filterGroup input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+
+.productGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .productGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        position: relative;
+        top: 0;
+    }
+}
+
+@media (max-width: 496px) {
+    .shopContainer {
+        padding: 5rem 1.2rem;
+    }
+
+    .shopHeader {
+        margin-bottom: 2rem;
+    }
+
+    .titleRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .title {
+        font-size: 2.2rem;
+        word-break: break-word;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .mobileFilterBtn {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 1rem 1.5rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        cursor: pointer;
+        color: var(--foreground);
+    }
+
+    .content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .filters {
+        display: none;
+        padding: 1.5rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 1.5rem;
+        animation: fadeIn 0.3s ease;
+        position: static;
+    }
+
+    .showFilters {
+        display: block !important;
+    }
+
+    .filterTitle {
+        margin-bottom: 1.5rem;
+    }
+
+    .productGrid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .filterGroup {
+        margin-bottom: 1.5rem;
+    }
+
+    .filterGroup label {
+        font-size: 0.95rem;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

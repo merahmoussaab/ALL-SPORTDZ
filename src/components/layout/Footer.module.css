@@ -1,0 +1,92 @@
+.footer {
+    background: var(--foreground);
+    color: var(--background);
+    padding: 5rem 0 2rem;
+    margin-top: 5rem;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.brand {
+    max-width: 400px;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.tagline {
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+.linksGrid {
+    display: flex;
+    gap: 5rem;
+    flex-wrap: wrap;
+}
+
+.column h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.column ul {
+    list-style: none;
+}
+
+.column li {
+    opacity: 0.6;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.column li:hover {
+    opacity: 1;
+    color: var(--primary);
+}
+
+.bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
+
+.social {
+    display: flex;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .top {
+        flex-direction: column;
+    }
+
+    .linksGrid {
+        gap: 3rem;
+    }
+}

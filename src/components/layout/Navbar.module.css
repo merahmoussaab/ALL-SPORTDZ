@@ -1,0 +1,342 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+[data-theme='dark'] .navbar {
+    background: rgba(10, 10, 11, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: var(--foreground);
+}
+
+.dz {
+    color: var(--primary);
+}
+
+.links {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    color: var(--foreground);
+    opacity: 0.8;
+}
+
+.link:hover {
+    opacity: 1;
+    color: var(--primary);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.iconBtn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--foreground);
+    transition: transform 0.2s;
+}
+
+.iconBtn:hover {
+    transform: translateY(-2px);
+    color: var(--primary);
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--primary);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.searchContainer {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.4rem 0.75rem;
+    border-radius: 100px;
+    margin-right: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    cursor: pointer;
+    color: var(--foreground);
+    flex-shrink: 0;
+}
+
+[data-theme='dark'] .searchContainer {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.searchContainer svg {
+    flex-shrink: 0;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.searchContainer:hover svg {
+    opacity: 1;
+}
+
+[dir="rtl"] .searchContainer {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+.searchActive {
+    width: 260px;
+    background: rgba(0, 0, 0, 0.08);
+    cursor: default;
+}
+
+[data-theme='dark'] .searchActive {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.searchInput {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0 0.8rem;
+    font-size: 0.9rem;
+    width: 100%;
+    color: var(--foreground);
+    opacity: 0;
+    transition: opacity 0.2s 0.1s;
+    pointer-events: none;
+}
+
+.searchActive .searchInput {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.searchInput::placeholder {
+    color: var(--foreground);
+    opacity: 0.5;
+}
+
+.langSwitcher {
+    display: flex;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    padding: 0.3rem;
+    border-radius: 100px;
+}
+
+.langBtn {
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: all 0.2s;
+    color: var(--foreground);
+    opacity: 0.6;
+}
+
+.langBtn:hover {
+    opacity: 1;
+}
+
+.activeLang {
+    background: var(--primary);
+    color: white;
+    opacity: 1;
+}
+
+.desktopOnly {
+    display: flex;
+}
+
+.mobileOnly {
+    display: none;
+}
+
+.mobileToggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+    transition: transform 0.3s ease;
+}
+
+.dot {
+    width: 4px;
+    height: 4px;
+    background-color: var(--foreground);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.mobileToggleActive .dot:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+}
+
+.mobileToggleActive .dot:nth-child(2) {
+    opacity: 0;
+}
+
+.mobileToggleActive .dot:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 968px) {
+    .links {
+        display: none;
+    }
+}
+
+@media (max-width: 496px) {
+    .container {
+        padding: 0 1.2rem;
+    }
+
+    .desktopOnly {
+        display: none;
+    }
+
+    .mobileOnly {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 1.5rem;
+    }
+
+    .mobileToggle {
+        display: flex;
+    }
+
+    .links {
+        display: none;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
+        padding: 2rem;
+        flex-direction: column;
+        gap: 1.5rem;
+        z-index: 999;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        animation: slideDown 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .mobileMenuOpen {
+        display: flex !important;
+    }
+
+    .mobileLangTitle {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        opacity: 0.6;
+        margin-bottom: 0.5rem;
+    }
+
+    .link {
+        font-size: 1.2rem;
+        font-weight: 600;
+        width: 100%;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .searchActive {
+        width: 140px;
+    }
+
+    .actions {
+        gap: 0.8rem;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

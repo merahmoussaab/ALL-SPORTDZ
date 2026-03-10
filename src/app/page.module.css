@@ -319,11 +319,13 @@
 
   .categoryGrid {
     grid-template-columns: 1fr;
+    justify-items: center;
     gap: 1rem;
   }
 
   .productGrid {
     grid-template-columns: 1fr;
+    justify-items: center;
     gap: 1.5rem;
   }
 

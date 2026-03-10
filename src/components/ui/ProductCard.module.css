@@ -146,6 +146,13 @@
         gap: 0.8rem;
         align-items: center;
         text-align: center;
+        width: 100%;
+        margin: 0;
+    }
+
+    .imageLink {
+        width: 100%;
+        display: block;
     }
 
     .imageContainer {
@@ -171,7 +178,7 @@
     }
 
     .overlay {
-        padding: 0.8rem;
+        display: none;
     }
 
     .sizeBtn {
